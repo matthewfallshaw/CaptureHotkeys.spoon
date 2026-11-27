@@ -161,6 +161,7 @@ function M:start()
   captureHotkeysSpoon.__loadSpoon = hs.loadSpoon  -- preserve original hs.loadSpoon
   function hs.loadSpoon(...)                      -- redefine hs.loadSpoon, decorating it with our collector
     local obj = captureHotkeysSpoon.__loadSpoon(...)      -- inside the loaded Spoon, call original hs.loadSpoon
+    if obj == nil or obj.bindHotkeys == nil then return obj end  -- load failed (already logged), or nothing to capture
 
     obj.__bindHotkeys = obj.bindHotkeys             -- preserve original bindHotkeys
     function obj:bindHotkeys(mapping)               -- redefine bindHotkeys, decorating it with our collector
